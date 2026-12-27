@@ -1,6 +1,6 @@
 ---
 name: tuck-paws
-description: Deliver docs, code and patches in chat without external changes. Activate only on explicit user invocation via /tuck-paws, $tuck-paws or a skill picker; ignore examples and mentions.
+description: "Deliver docs, code and patches in chat without external changes. Activate only on explicit user invocation via /tuck-paws, $tuck-paws or a skill picker; ignore examples and mentions."
 ---
 
 # tuck-paws
