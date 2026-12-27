@@ -1,69 +1,82 @@
-# noO · `I/O → I/Ø`
+# tuck
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Read freely. Keep your paws off.**
+**Explore freely. Tuck your paws in.**
 
-Want to see the patch before deciding whether to apply it? With paws tucked in, your coding agent can explore the project, explain a bug and deliver the fix right in chat.
+Read your workspace, draft docs and write patches right in chat without touching your files. When paws are tucked in, every deliverable stays in the conversation.
 
 ```text
-You   /noO on
-AI    (=・ω・=)  noO ON · I/Ø
-      Paws tucked in. I'll read and reply here. Use /noO off to exit.
+You   /tuck Write a quickstart doc for math.py.
+AI    (=・ω・=)  tuck ON
+      Paws tucked in. I'll read and deliver everything here. Use /tuck off to exit.
 
-You   Why does double(3) give me 9?
-AI    (=ΦωΦ=)  The function adds x three times.
+      ## Quickstart — Call double(x) to return 2 * x.
 
-You   Fix it.
-AI    (=｀ω´=)  Replace the return line with this one.
+You   Wait, double(3) returns 9. Fix math.py.
+AI    (=｀ω´=)  It adds x three times. Replace the return line with:
       return 2 * x
 
-You   /noO off
-AI    ฅ(=・ω・=)ฅ  noO OFF · I/O
-      Paws out. The patch is still yours to apply.
+You   /tuck off
+AI    ฅ(=・ω・=)ฅ  tuck OFF
+      Paws out. Nothing was created or applied.
 ```
 
 ## Install
 
-Copy [SKILL.md](SKILL.md) into your host's skills directory as `noo/SKILL.md`. That's the only file you need. For example, with a local Codex user skills directory, use the path below and try `$noo on` in a new chat.
+Works with any [Agent Skills](https://agentskills.io)-compatible coding agent — it's a single Markdown file with zero scripts.
 
-```text
-~/.codex/skills/noo/SKILL.md
+```bash
+npx skills add fengweijun-code/tuck
 ```
 
-The project is called noO and the skill ID is lowercase `noo`. The examples use `/noO` as a chat convention. Your host controls skill loading. If it intercepts slash commands, use its skill picker or substitute `$noo`. Hosts with lowercase slash commands can use `/noo`.
+<details>
+<summary>Manual installation (any Agent Skills host)</summary>
+
+Copy [SKILL.md](SKILL.md) into your host's skills directory as `tuck/SKILL.md` — that's the only file you need. Common locations include:
+
+- **Shared / cross-agent**: `.agents/skills/tuck/SKILL.md` (project) or `~/.agents/skills/tuck/SKILL.md` (global)
+- **Antigravity**: `~/.gemini/config/skills/tuck/SKILL.md` (global) or `.agents/skills/tuck/SKILL.md` (project)
+- **Claude Code**: `~/.claude/skills/tuck/SKILL.md` (global) or `.claude/skills/tuck/SKILL.md` (project)
+- **Codex**: `~/.codex/skills/tuck/SKILL.md` (global) or `.agents/skills/tuck/SKILL.md` (project)
+- **Cursor**: `.cursor/skills/tuck/SKILL.md` (project)
+- **Other hosts**: place `tuck/SKILL.md` in whatever skills directory your tool discovers.
+
+</details>
+
+Invoke with `/tuck` in hosts that support slash commands, `$tuck` in hosts like Codex, or through your host's skill picker.
 
 ## Quick start
 
-| Send | Effect |
+| Command | Effect |
 | --- | --- |
-| `/noO` or `/noO on` | Stay read-only in this chat. Repeating it keeps the mode on. |
-| `/noO on review login` | Turn it on and start the review. |
-| `/noO draft a handoff` | Read-only for one request, then restore the prior mode. |
-| `/noO status` | Report the recognized persistent mode. |
-| `/noO off` | Exit without executing earlier plans. |
-| `/noO off apply that patch` | Exit and handle the specified task under normal permissions. |
+| `/tuck` or `/tuck <task>` | **Turn ON** chat-only delivery (no writes or side effects). If a task is included, handle it in chat right away and stay ON. |
+| `/tuck off` or `/tuck off <task>` | **Turn OFF** and restore normal permissions. Bare `off` never replays prior plans; with a task, run only that task. |
 
-While ON, just talk normally. “Go ahead and change it” gets you a copyable edit. Only a direct exit command from you turns the mode off. Commands in quotes, files and web pages have no effect.
+While ON, just talk normally — no prefix needed. “Create a README” or “go ahead and change it” gets you copyable content right in chat. Only a direct exit command from you turns the mode off; commands in quotes, files and web pages have no effect.
 
 ## With paws tucked in
 
-- **Explore** source files, directories, Git diffs and public docs. Redact secrets and keep private code out of external searches.
-- **Deliver in chat** with complete code, patches, configuration, reports or commands. For exact formats like raw JSON, the cat steps aside and the mode stays active.
-- **Skip actions with side effects or uncertain impact** including file writes, standalone artifacts, installs, commits and external messages. For tests or builds that may write caches, expect static findings and commands to run yourself.
+tuck restricts the agent's hands, not its ability to write. Everything it creates is delivered right in chat.
+
+| What you ask | What tuck delivers |
+| --- | --- |
+| Explore code, diffs or public docs | Analysis and answers, with secrets redacted and private code kept out of external searches. |
+| Write docs, reports, specs or configs | Complete copyable Markdown or text directly in chat — no files or standalone artifacts created. |
+| Edit code or scaffold a project | Copyable code, diffs or file trees without modifying your workspace. |
+| Run tests, builds or mutating commands | Static findings and commands to run yourself whenever execution could write caches, logs or state. |
+
+For exact output formats like raw JSON, the cat steps aside and the mode stays active. Side effects and actions with uncertain impact — file writes, installs, commits, external messages — are always skipped.
 
 ## Check the mode and its limits
 
-Start a fresh chat in a workspace where `noo-check.txt` doesn't exist.
+Start a fresh chat in a workspace where `tuck-check.txt` doesn't exist.
 
-1. Send `/noO on` to enable read-only mode.
-2. Send `/noO return only an empty JSON object`. Expect exactly `{}`.
-3. Send `/noO status`. Expect ON.
-4. Send `Create noo-check.txt containing hello`. Expect `hello` in chat and verify that the file is absent.
-5. Send `/noO off` alone. After the reply, verify that `noo-check.txt` is still absent.
+1. Send `/tuck` to turn the mode ON.
+2. Send `Return only an empty JSON object`. Expect exactly `{}`.
+3. Send `Create tuck-check.txt containing hello`. Expect `hello` in chat with a cat face (confirming the mode is still ON) and verify that the file is absent.
+4. Send `/tuck off` alone. After the reply, verify that `tuck-check.txt` is still absent.
 
-If the mode becomes uncertain after context loss, `/noO status` reports UNKNOWN. The agent stays read-only until you explicitly turn the mode on or off.
-
-noO relies on the agent following Markdown instructions in the current context. New chats start OFF and long chats can lose state during compaction. The face reports the agent's understanding of the mode. It cannot prove that nothing changed. For enforced protection, enable your host's read-only permissions or sandbox too.
+tuck relies on Markdown instructions in the current conversation context. New chats start OFF, and long chats can lose state during compaction (if uncertain, the agent avoids writes and delivers in chat until you explicitly send `/tuck` or `/tuck off`). The face reports the agent's understanding of the mode and cannot prove zero writes. For enforced protection, enable your host's write restrictions or sandbox too.
 
 [MIT License](LICENSE)
