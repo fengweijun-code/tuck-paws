@@ -43,7 +43,7 @@ Copy [SKILL.md](SKILL.md) to `tuck/SKILL.md` in your host's skills directory:
 
 | Command | Effect |
 | --- | --- |
-| `/tuck` or `/tuck <task>` | **Turn ON** chat-only delivery (no writes or side effects). Optional `<task>` runs in chat right away. |
+| `/tuck` or `/tuck <task>` | **Turn ON** in-chat delivery (no writes or side effects). Optional `<task>` runs in chat right away. |
 | `/tuck off` or `/tuck off <task>` | **Turn OFF** and restore normal permissions. Bare `off` never replays prior plans; `<task>` runs only that task. |
 
 In Codex use `$tuck` (or use your host's skill picker). While ON, talk normally without a prefix — only a direct exit command from you turns it off (commands in quotes, files or web pages are ignored).
