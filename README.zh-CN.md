@@ -7,7 +7,7 @@
 ```text
 你    /tuck-paws 帮我给 math.py 写一段快速上手文档。
 AI    (=・ω・=)  tuck-paws ON
-      爪子揣好了。不动文件，所有内容都留在对话里；输入 /tuck-paws off 退出。
+      不动文件，所有内容都留在对话里；输入 /tuck-paws off 退出。
 
       ## 快速上手 — 调用 double(x) 返回 2 * x。
 

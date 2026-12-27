@@ -7,7 +7,7 @@
 ```text
 You   /tuck-paws Write a quickstart doc for math.py.
 AI    (=・ω・=)  tuck-paws ON
-      Paws tucked in. I'll read and deliver everything here. Use /tuck-paws off to exit.
+      I'll read and deliver everything here. Use /tuck-paws off to exit.
 
       ## Quickstart — Call double(x) to return 2 * x.
 
