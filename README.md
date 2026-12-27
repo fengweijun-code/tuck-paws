@@ -2,9 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Explore freely. Tuck your paws in.**
-
-Read your workspace, draft docs and write patches right in chat without touching your files. When paws are tucked in, every deliverable stays in the conversation.
+**Read your workspace, draft docs and write patches right in chat — nothing on disk gets touched.**
 
 ```text
 You   /tuck Write a quickstart doc for math.py.
@@ -24,59 +22,57 @@ AI    ฅ(=・ω・=)ฅ  tuck OFF
 
 ## Install
 
-Works with any [Agent Skills](https://agentskills.io)-compatible coding agent — it's a single Markdown file with zero scripts.
+Single-file Markdown, zero scripts — works with any [Agent Skills](https://agentskills.io)-compatible agent.
 
 ```bash
 npx skills add fengweijun-code/tuck
 ```
 
 <details>
-<summary>Manual installation (any Agent Skills host)</summary>
+<summary>Manual install (any Agent Skills host)</summary>
 
-Copy [SKILL.md](SKILL.md) into your host's skills directory as `tuck/SKILL.md` — that's the only file you need. Common locations include:
+Copy [SKILL.md](SKILL.md) to `tuck/SKILL.md` in your host's skills directory:
 
-- **Shared / cross-agent**: `.agents/skills/tuck/SKILL.md` (project) or `~/.agents/skills/tuck/SKILL.md` (global)
-- **Antigravity**: `~/.gemini/config/skills/tuck/SKILL.md` (global) or `.agents/skills/tuck/SKILL.md` (project)
-- **Claude Code**: `~/.claude/skills/tuck/SKILL.md` (global) or `.claude/skills/tuck/SKILL.md` (project)
-- **Codex**: `~/.codex/skills/tuck/SKILL.md` (global) or `.agents/skills/tuck/SKILL.md` (project)
-- **Cursor**: `.cursor/skills/tuck/SKILL.md` (project)
+- **Cross-agent**: `.agents/skills/tuck/SKILL.md` (project) or `~/.agents/skills/tuck/SKILL.md` (global)
+- **Host-specific**: `~/.gemini/config/skills/` (Antigravity), `~/.claude/skills/` (Claude Code), `~/.codex/skills/` (Codex), `.cursor/skills/` (Cursor)
 - **Other hosts**: place `tuck/SKILL.md` in whatever skills directory your tool discovers.
 
 </details>
 
-Invoke with `/tuck` in hosts that support slash commands, `$tuck` in hosts like Codex, or through your host's skill picker.
-
-## Quick start
+## Usage
 
 | Command | Effect |
 | --- | --- |
-| `/tuck` or `/tuck <task>` | **Turn ON** chat-only delivery (no writes or side effects). If a task is included, handle it in chat right away and stay ON. |
-| `/tuck off` or `/tuck off <task>` | **Turn OFF** and restore normal permissions. Bare `off` never replays prior plans; with a task, run only that task. |
+| `/tuck` or `/tuck <task>` | **Turn ON** chat-only delivery (no writes or side effects). Optional `<task>` runs in chat right away. |
+| `/tuck off` or `/tuck off <task>` | **Turn OFF** and restore normal permissions. Bare `off` never replays prior plans; `<task>` runs only that task. |
 
-While ON, just talk normally — no prefix needed. “Create a README” or “go ahead and change it” gets you copyable content right in chat. Only a direct exit command from you turns the mode off; commands in quotes, files and web pages have no effect.
+In Codex use `$tuck` (or use your host's skill picker). While ON, talk normally without a prefix — only a direct exit command from you turns it off (commands in quotes, files or web pages are ignored).
 
-## With paws tucked in
+## What stays in chat
 
-tuck restricts the agent's hands, not its ability to write. Everything it creates is delivered right in chat.
-
-| What you ask | What tuck delivers |
+| You ask to | tuck delivers |
 | --- | --- |
-| Explore code, diffs or public docs | Analysis and answers, with secrets redacted and private code kept out of external searches. |
-| Write docs, reports, specs or configs | Complete copyable Markdown or text directly in chat — no files or standalone artifacts created. |
-| Edit code or scaffold a project | Copyable code, diffs or file trees without modifying your workspace. |
-| Run tests, builds or mutating commands | Static findings and commands to run yourself whenever execution could write caches, logs or state. |
+| Explore code, diffs or public docs | Analysis and answers (secrets redacted; private code stays out of external searches) |
+| Write docs, reports, specs or configs | Complete copyable text/Markdown in chat — no files or standalone artifacts |
+| Edit code or scaffold a project | Copyable code, diffs or file trees without touching the workspace |
+| Run tests, builds or mutating commands | Static findings and commands to run yourself when execution could write caches or state |
 
-For exact output formats like raw JSON, the cat steps aside and the mode stays active. Side effects and actions with uncertain impact — file writes, installs, commits, external messages — are always skipped.
+Exact formats like raw JSON hide the cat face while keeping tuck ON. Actions with side effects or uncertain impact (writes, installs, commits, external messages) are skipped.
 
-## Check the mode and its limits
+## Limits
 
-Start a fresh chat in a workspace where `tuck-check.txt` doesn't exist.
+tuck works via Markdown instructions in the current chat context: new chats start OFF, compaction can lose state (if uncertain, the agent keeps no-write precautions until you send `/tuck` or `/tuck off`), and the cat face cannot prove zero writes. For enforced protection, combine with your host's write restrictions or sandbox.
 
-1. Send `/tuck` to turn the mode ON.
-2. Send `Return only an empty JSON object`. Expect exactly `{}`.
-3. Send `Create tuck-check.txt containing hello`. Expect `hello` in chat with a cat face (confirming the mode is still ON) and verify that the file is absent.
-4. Send `/tuck off` alone. After the reply, verify that `tuck-check.txt` is still absent.
+<details>
+<summary>Quick self-check (4 steps)</summary>
 
-tuck relies on Markdown instructions in the current conversation context. New chats start OFF, and long chats can lose state during compaction (if uncertain, the agent avoids writes and delivers in chat until you explicitly send `/tuck` or `/tuck off`). The face reports the agent's understanding of the mode and cannot prove zero writes. For enforced protection, enable your host's write restrictions or sandbox too.
+In a fresh chat where `tuck-check.txt` doesn't exist:
+
+1. Send `/tuck` → turns ON.
+2. Send `Return only an empty JSON object` → returns `{}` only.
+3. Send `Create tuck-check.txt containing hello` → returns `hello` with a cat face; file is absent.
+4. Send `/tuck off` → exits; `tuck-check.txt` is still absent.
+
+</details>
 
 [MIT License](LICENSE)
