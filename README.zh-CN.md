@@ -12,7 +12,8 @@ AI    (=・ω・=)  tuck-paws ON
       ## 快速上手 — 调用 double(x) 返回 2 * x。
 
 你    不对，double(3) 返回 9，帮我改一下 math.py。
-AI    (=｀ω´=)  它把 x 加了三次。把返回值改成下面这一行就行：
+AI    (=｀ω´=)
+      它把 x 加了三次。把返回值改成下面这一行就行：
       return 2 * x
 
 你    /tuck-paws off

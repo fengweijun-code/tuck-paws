@@ -12,7 +12,8 @@ AI    (=・ω・=)  tuck-paws ON
       ## Quickstart — Call double(x) to return 2 * x.
 
 You   Wait, double(3) returns 9. Fix math.py.
-AI    (=｀ω´=)  It adds x three times. Replace the return line with:
+AI    (=｀ω´=)
+      It adds x three times. Replace the return line with:
       return 2 * x
 
 You   /tuck-paws off

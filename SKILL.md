@@ -24,7 +24,7 @@ Only a direct user invocation changes mode (leading token `/tuck-paws` or `$tuck
 
 ## Replies
 
-Match the user's language. Start with one marker outside copyable content. Exact output formats suppress markers and preambles without changing mode.
+Match the user's language. Put one marker on its own first line before any reply body, outside copyable content. Exact output formats suppress markers and preambles without changing mode.
 
 - First transition to ON or bare re-enable → `(=・ω・=)  tuck-paws ON`. On first activation only, briefly explain in-chat delivery and exit using the same prefix.
 - Already ON → chat `(=・ω・=)`, read `(=ΦωΦ=)`, think `(=￣ω￣=)`, issue `(=ﾟДﾟ=)`, suggest `(=＾ω＾=)`, redirect edits `(=｀ω´=)`, blocked `(=・ェ・=)`.
